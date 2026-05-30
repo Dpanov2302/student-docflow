@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Курсы{% endblock %}
+{% block content %}
+<section class="page-head"><div><h1>Учебные курсы</h1><p class="muted">Привязка дисциплин к группам и преподавателям.</p></div></section>
+<div class="two-col">
+<section class="panel">
+    <h2>Создать курс</h2>
+    <form method="post" action="/admin/courses" class="form">
+        <label>Название<input name="title" required placeholder="Бэкенд-разработка"></label>
+        <label>Семестр<input name="semester" value="6 семестр"></label>
+        <label>Группа<select name="group_id" required>{% for group in groups %}<option value="{{ group.id }}">{{ group.name }}</option>{% endfor %}</select></label>
+        <label>Преподаватель<select name="teacher_id"><option value="">Не назначен</option>{% for teacher in teachers %}<option value="{{ teacher.id }}">{{ teacher.full_name }}</option>{% endfor %}</select></label>
+        <button class="button" type="submit">Создать</button>
+    </form>
+</section>
+<section class="panel table-wrap">
+    <table><thead><tr><th>Курс</th><th>Семестр</th><th>Группа</th><th>Преподаватель</th></tr></thead><tbody>
+    {% for course in courses %}<tr><td>{{ course.title }}</td><td>{{ course.semester }}</td><td>{{ course.group.name }}</td><td>{{ course.teacher.full_name if course.teacher else '—' }}</td></tr>{% endfor %}
+    </tbody></table>
+</section>
+</div>
+{% endblock %}

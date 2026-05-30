@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Группы{% endblock %}
+{% block content %}
+<section class="page-head"><div><h1>Учебные группы</h1><p class="muted">Создание и просмотр групп студентов.</p></div></section>
+<div class="two-col">
+<section class="panel">
+    <h2>Создать группу</h2>
+    <form method="post" action="/admin/groups" class="form">
+        <label>Название<input name="name" required placeholder="ИКБО-12-23"></label>
+        <label>Институт<input name="institute" value="Институт информационных технологий"></label>
+        <label>Курс обучения<input name="course_year" type="number" min="1" max="6" value="3"></label>
+        <button class="button" type="submit">Создать</button>
+    </form>
+</section>
+<section class="panel table-wrap">
+    <table><thead><tr><th>Группа</th><th>Институт</th><th>Курс</th></tr></thead><tbody>
+    {% for group in groups %}<tr><td>{{ group.name }}</td><td>{{ group.institute }}</td><td>{{ group.course_year }}</td></tr>{% endfor %}
+    </tbody></table>
+</section>
+</div>
+{% endblock %}

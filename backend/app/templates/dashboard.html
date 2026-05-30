@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Панель управления{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">{{ user.role.value }}</p>
+        <h1>Здравствуйте, {{ user.full_name }}</h1>
+        <p class="muted">Здесь отображается состояние документооборота и последние действия.</p>
+    </div>
+    <a class="button" href="/documents/new">Загрузить документ</a>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card"><span>Всего</span><strong>{{ total }}</strong></div>
+    <div class="stat-card"><span>Черновики</span><strong>{{ by_status['draft'] }}</strong></div>
+    <div class="stat-card"><span>На проверке</span><strong>{{ by_status['submitted'] }}</strong></div>
+    <div class="stat-card"><span>Утверждено</span><strong>{{ by_status['approved'] }}</strong></div>
+    <div class="stat-card"><span>На доработке</span><strong>{{ by_status['needs_changes'] }}</strong></div>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Последние документы</h2>
+        <a href="/documents">Все документы</a>
+    </div>
+    {% if recent %}
+        <div class="table-wrap">
+        <table>
+            <thead><tr><th>Название</th><th>Курс</th><th>Статус</th><th>Обновлено</th></tr></thead>
+            <tbody>
+            {% for doc in recent %}
+                <tr>
+                    <td><a href="/documents/{{ doc.id }}">{{ doc.title }}</a></td>
+                    <td>{{ doc.course.title if doc.course else '—' }}</td>
+                    <td><span class="badge status-{{ doc.status.value }}">{{ doc.status.value }}</span></td>
+                    <td>{{ doc.updated_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    {% else %}
+        <p class="muted">Документов пока нет.</p>
+    {% endif %}
+</section>
+{% endblock %}

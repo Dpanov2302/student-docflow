@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Загрузка документа{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Загрузка документа</h1>
+        <p class="muted">Добавьте файл отчёта, заявления, ведомости или другого учебного документа.</p>
+    </div>
+</section>
+
+<form method="post" action="/documents/new" enctype="multipart/form-data" class="panel form">
+    <label>Название документа<input name="title" required placeholder="Отчёт по практической работе №1"></label>
+    <label>Тип документа
+        <select name="document_type">
+            <option>Отчёт</option>
+            <option>Заявление</option>
+            <option>Ведомость</option>
+            <option>Курсовая работа</option>
+            <option>Иной документ</option>
+        </select>
+    </label>
+    <label>Курс
+        <select name="course_id">
+            <option value="">Без привязки к курсу</option>
+            {% for course in courses %}<option value="{{ course.id }}">{{ course.title }} — {{ course.group.name }}</option>{% endfor %}
+        </select>
+    </label>
+    <label>Описание<textarea name="description" rows="4" placeholder="Краткое описание документа"></textarea></label>
+    <label>Файл<input name="file" type="file" required></label>
+    <button class="button" type="submit">Сохранить черновик</button>
+</form>
+{% endblock %}

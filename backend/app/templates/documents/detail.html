@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ document.title }}{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">{{ document.document_type }}</p>
+        <h1>{{ document.title }}</h1>
+        <p class="muted">Автор: {{ document.owner.full_name if document.owner else '—' }} • {{ document.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+    </div>
+    <span class="badge big status-{{ document.status.value }}">{{ document.status.value }}</span>
+</section>
+
+<div class="two-col">
+    <section class="panel">
+        <h2>Информация</h2>
+        <p>{{ document.description or 'Описание не указано.' }}</p>
+        <dl class="details">
+            <dt>Курс</dt><dd>{{ document.course.title if document.course else '—' }}</dd>
+            <dt>Группа</dt><dd>{{ document.group.name if document.group else '—' }}</dd>
+            <dt>Файл</dt><dd><a href="/documents/{{ document.id }}/download">{{ document.original_filename }}</a></dd>
+            <dt>Проверяющий</dt><dd>{{ document.reviewer.full_name if document.reviewer else '—' }}</dd>
+            <dt>Комментарий проверки</dt><dd>{{ document.review_comment or '—' }}</dd>
+        </dl>
+
+        <div class="actions">
+            {% if document.owner_id == user.id and document.status.value in ['draft','needs_changes'] %}
+            <form method="post" action="/documents/{{ document.id }}/submit">
+                <button class="button" type="submit">Отправить на проверку</button>
+            </form>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Проверка</h2>
+        {% if (user.role.value == 'admin') or (user.role.value == 'teacher' and document.course and document.course.teacher_id == user.id) %}
+            {% if document.status.value == 'submitted' %}
+            <form method="post" action="/documents/{{ document.id }}/review" class="form">
+                <label>Решение
+                    <select name="decision">
+                        <option value="approved">Утвердить</option>
+                        <option value="needs_changes">Вернуть на доработку</option>
+                        <option value="rejected">Отклонить</option>
+                    </select>
+                </label>
+                <label>Комментарий<textarea name="comment" rows="3"></textarea></label>
+                <button class="button" type="submit">Сохранить решение</button>
+            </form>
+            {% else %}
+                <p class="muted">Проверка доступна только для документов со статусом submitted.</p>
+            {% endif %}
+        {% else %}
+            <p class="muted">Проверять документ может назначенный преподаватель или администратор.</p>
+        {% endif %}
+    </section>
+</div>
+
+<section class="panel comments">
+    <h2>Комментарии</h2>
+    {% for comment in comments %}
+        <div class="comment">
+            <strong>{{ comment.author.full_name }}</strong>
+            <span>{{ comment.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+            <p>{{ comment.text }}</p>
+        </div>
+    {% else %}
+        <p class="muted">Комментариев пока нет.</p>
+    {% endfor %}
+    <form method="post" action="/documents/{{ document.id }}/comments" class="form inline-comment">
+        <textarea name="text" rows="3" required placeholder="Добавить комментарий"></textarea>
+        <button class="button secondary" type="submit">Отправить</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ошибка {{ status_code }}{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h1>Ошибка {{ status_code }}</h1>
+    <p class="muted">{{ message }}</p>
+    <a class="button" href="/dashboard">На главную</a>
+</div>
+{% endblock %}

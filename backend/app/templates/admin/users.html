@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<section class="page-head"><div><h1>Пользователи</h1><p class="muted">Учётные записи и роли системы.</p></div></section>
+<section class="panel table-wrap">
+<table>
+    <thead><tr><th>ID</th><th>ФИО</th><th>Email</th><th>Роль</th><th>Группа</th><th>Активен</th></tr></thead>
+    <tbody>
+    {% for item in users %}
+    <tr>
+        <td>{{ item.id }}</td><td>{{ item.full_name }}</td><td>{{ item.email }}</td>
+        <td><span class="badge">{{ item.role.value }}</span></td><td>{{ item.group.name if item.group else '—' }}</td><td>{{ 'да' if item.is_active else 'нет' }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</section>
+{% endblock %}

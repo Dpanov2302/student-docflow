@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Student DocFlow{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Курсовая работа • Бэкенд-разработка</p>
+        <h1>Веб-сервис автоматизации документооборота групп студентов учебных курсов</h1>
+        <p class="lead">Сервис позволяет студентам загружать документы, преподавателям проверять и согласовывать их, а администратору управлять учебными группами и курсами.</p>
+        <div class="actions">
+            <a class="button" href="/login">Войти</a>
+            <a class="button secondary" href="/register">Создать аккаунт</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h3>Реализовано</h3>
+        <ul>
+            <li>FastAPI backend</li>
+            <li>PostgreSQL storage</li>
+            <li>JWT-auth</li>
+            <li>MVC-подобная структура</li>
+            <li>Документооборот и роли</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

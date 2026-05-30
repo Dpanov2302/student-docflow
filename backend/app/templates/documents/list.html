@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Документы{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <h1>Документы</h1>
+        <p class="muted">Единый реестр документов учебных курсов.</p>
+    </div>
+    <a class="button" href="/documents/new">Загрузить</a>
+</section>
+
+<div class="filters">
+    <a class="chip {% if not status_filter %}active{% endif %}" href="/documents">Все</a>
+    {% for status in DocumentStatus %}
+        <a class="chip {% if status_filter == status.value %}active{% endif %}" href="/documents?status_filter={{ status.value }}">{{ status.value }}</a>
+    {% endfor %}
+</div>
+
+<section class="panel">
+    {% if documents %}
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Документ</th><th>Тип</th><th>Автор</th><th>Курс</th><th>Статус</th><th>Дата</th></tr></thead>
+        <tbody>
+        {% for doc in documents %}
+            <tr>
+                <td><a href="/documents/{{ doc.id }}">{{ doc.title }}</a></td>
+                <td>{{ doc.document_type }}</td>
+                <td>{{ doc.owner.full_name if doc.owner else '—' }}</td>
+                <td>{{ doc.course.title if doc.course else '—' }}</td>
+                <td><span class="badge status-{{ doc.status.value }}">{{ doc.status.value }}</span></td>
+                <td>{{ doc.created_at.strftime('%d.%m.%Y') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+        <p class="muted">По выбранному фильтру документов нет.</p>
+    {% endif %}
+</section>
+{% endblock %}
